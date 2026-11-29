@@ -962,6 +962,106 @@ body.is-phone { background: linear-gradient(170deg, #2a1764, #160c36 60%); overs
 .duel.st-aim .duel-msg { display: none; }
 .duel.st-aim .duel-sub { font-size: 16px; }
 
+/* ---- 21-likely.css ---- */
+/* ===================================================== WHO'S MOST LIKELY — the group poll (TV in stage units) */
+.lkf { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.lkf-kick { font-family: var(--fh); font-weight: 700; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+/* step 1: write */
+.lkf-write { margin: auto; text-align: center; max-width: 1300px; }
+.lkf-write h1 { font-family: var(--fh); font-size: 92px; font-weight: 800; margin: 10px 0 22px; letter-spacing: -.02em; }
+.lkf-write p { font-size: 34px; color: var(--muted); line-height: 1.45; }
+.lkf-write p b { color: #fff; }
+
+/* step 2/3: the form + the guess — intro on the left, the questions on the right */
+.lkf-form { flex: 1; min-height: 0; display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 56px; align-items: center; padding: 0 10px 18px; }
+.lkf-intro h1 { font-family: var(--fh); font-size: 70px; line-height: 1.04; font-weight: 800; margin: 12px 0 22px; letter-spacing: -.02em; }
+.lkf-intro p { font-size: 29px; color: var(--muted); line-height: 1.4; }
+.lkf-intro p b { color: #fff; }
+.lkf-qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-content: center; }
+.lkf-qc { position: relative; display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 12px 22px 12px 16px; border-radius: 20px;
+  background: var(--card); border: 1.5px solid var(--line); animation: lkfIn .5s both; animation-delay: var(--d, 0s); }
+.lkf-qc span { flex: none; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--fh); font-weight: 800; font-size: 22px; background: rgba(255, 255, 255, .08); color: var(--muted); }
+.lkf-qc p { font-family: var(--fh); font-weight: 600; font-size: 25px; line-height: 1.2; }
+.lkf-qc.own { border-color: rgba(255, 201, 77, .35); }
+.lkf-qc.own span { background: rgba(255, 201, 77, .16); color: var(--accent); }
+.lkf-qc em { position: absolute; top: -11px; right: 14px; font-style: normal; font-size: 15px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--accent); color: #24170a; }
+.lkf-qs.many { gap: 9px 14px; }
+.lkf-qs.many .lkf-qc { min-height: 74px; padding: 8px 18px 8px 12px; }
+.lkf-qs.many .lkf-qc p { font-size: 22px; }
+.lkf-qs.many .lkf-qc span { width: 38px; height: 38px; font-size: 19px; }
+@keyframes lkfIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* step 4: one result — the question, then the bars race */
+.lkf-rq { text-align: center; padding: 0 60px; margin: 6px 0 26px; }
+.lkf-from { font-size: 24px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+.lkf-rq-t { font-family: var(--fh); font-weight: 800; font-size: 84px; line-height: 1.06; letter-spacing: -.02em; animation: lkfIn .5s both; }
+.lkf-rq-t.fit1 { font-size: 72px; } .lkf-rq-t.fit2 { font-size: 62px; } .lkf-rq-t.fit3 { font-size: 54px; }
+.lkf-bars { flex: 1; min-height: 0; width: min(1480px, 100%); margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.lkf-bars.n5, .lkf-bars.n6 { gap: 12px; }
+.lkf-row { display: grid; grid-template-columns: 330px minmax(0, 1fr) 110px; align-items: center; gap: 26px; height: 104px; transition: opacity .5s, filter .5s; }
+.lkf-bars.n5 .lkf-row, .lkf-bars.n6 .lkf-row { height: 86px; }
+.lkf-who { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.lkf-who svg { width: 84px; height: 84px; flex: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.lkf-bars.n5 .lkf-who svg, .lkf-bars.n6 .lkf-who svg { width: 70px; height: 70px; }
+.lkf-who b { font-family: var(--fh); font-weight: 700; font-size: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lkf-track { height: 58px; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); overflow: hidden; }
+.lkf-fill { display: block; height: 100%; width: 0; border-radius: 16px; background: linear-gradient(90deg, rgba(150, 160, 230, .45), rgba(190, 196, 255, .62)); }
+.lkf-n { font-family: var(--fh); font-weight: 800; font-size: 54px; color: var(--muted); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+.lkf-n.on { opacity: 1; transform: none; }
+.lkf-row.win .lkf-fill { background: linear-gradient(90deg, #ffd36b, #ff9f43); box-shadow: 0 0 0 2px rgba(255, 201, 77, .4); }
+.lkf-row.win .lkf-n { color: var(--accent); }
+.lkf-row.win .lkf-who b { color: var(--accent); }
+.lkf-row.win .lkf-who svg { animation: lkfPop .6s cubic-bezier(.3, 1.8, .5, 1) both; }
+.lkf-row.lose { opacity: .38; filter: saturate(.4); }
+.lkf-row.tie .lkf-fill { background: linear-gradient(90deg, rgba(150, 160, 230, .65), rgba(200, 205, 255, .8)); }
+@keyframes lkfPop { from { transform: scale(.8); } to { transform: scale(1.12); } }
+.lkf-others { text-align: center; font-size: 24px; color: var(--faint); margin-top: 10px; }
+.lkf-verdict { flex: none; min-height: 96px; margin: 12px auto 30px; text-align: center; font-family: var(--fh); font-size: 54px; font-weight: 700; opacity: 0; transform: translateY(10px);
+  transition: opacity .35s, transform .35s; }
+.lkf-verdict.on { opacity: 1; transform: none; }
+.lkf-verdict b { color: var(--accent); }
+.lkf-verdict span { color: var(--muted); font-weight: 600; font-size: 40px; }
+
+/* step 5: the titles */
+.lkf-tgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 250px); gap: 18px; align-content: center; padding-bottom: 26px; }
+.lkf-tgrid.big { grid-auto-rows: minmax(0, 205px); gap: 14px; }
+.lkf-tgrid.huge { grid-auto-rows: minmax(0, 190px); }
+.lkf-card { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 16px 18px; border-radius: 22px; background: var(--card); border: 1.5px solid var(--line);
+  animation: lkfIn .5s both; animation-delay: var(--d, 0s); overflow: hidden; }
+.lkf-card-h { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lkf-card-h svg { width: 62px; height: 62px; flex: none; }
+.lkf-card-h b { flex: 1; min-width: 0; font-family: var(--fh); font-weight: 700; font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lkf-pts { flex: none; font-family: var(--fh); font-weight: 800; font-size: 24px; color: #9be38a; }
+.lkf-tl { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; min-height: 0; overflow: hidden; }
+.lkf-tl span { font-size: 19px; font-weight: 700; line-height: 1.2; padding: 6px 12px; border-radius: 12px; background: rgba(255, 201, 77, .15); color: #ffe2a0; border: 1px solid rgba(255, 201, 77, .25); }
+.lkf-tl span.more { background: rgba(255, 255, 255, .07); color: var(--muted); border-color: var(--line); }
+.lkf-tl span.q { background: none; border: 0; padding: 4px 0; color: var(--faint); font-style: italic; font-weight: 600; }
+.lkf-card.none { background: rgba(255, 255, 255, .035); }
+.lkf-gok { margin-top: auto; font-size: 18px; font-weight: 700; color: #9be38a; }
+.lkf-tgrid.big .lkf-card-h svg { width: 50px; height: 50px; }
+.lkf-tgrid.big .lkf-card-h b { font-size: 26px; }
+.lkf-tgrid.big .lkf-tl span { font-size: 17px; padding: 5px 10px; }
+
+/* ===================================================== phone: the form, one question at a time */
+.lkf-ph { display: flex; flex-direction: column; gap: 10px; }
+.lkf-ph-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--fh); font-weight: 700; font-size: 15px; color: var(--muted); }
+.lkf-ph-lock { font-size: 13px; color: var(--faint); font-weight: 600; }
+.lkf-ph-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.lkf-ph-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+.lkf-ph-q { font-family: var(--fh); font-weight: 700; font-size: 25px; line-height: 1.18; text-align: center; padding: 14px 12px; border-radius: 18px; background: rgba(255, 255, 255, .07); border: 1.5px solid var(--line); }
+.lkf-ph-q.fit1 { font-size: 21px; } .lkf-ph-q.fit2 { font-size: 18.5px; }
+.lkf-ph-nav { display: flex; justify-content: space-between; gap: 10px; }
+.lkf-ph-nav .pbtn { flex: 0 1 46%; padding: 10px 8px; font-size: 15px; }
+.lkf-ph .ph-pgrid.n12 .pcard { min-height: 70px; }
+.lkf-ph.done { text-align: center; align-items: center; padding-top: 24px; }
+.lkf-ph-big { font-size: 64px; font-family: var(--emoji); }
+.lkf-ph.done h2 { font-family: var(--fh); font-size: 34px; }
+.lkf-ph.done p { font-size: 16px; color: var(--muted); line-height: 1.4; max-width: 300px; }
+.lkf-ph.done .lkf-ph-sub { color: var(--faint); }
+.lkf-ph.done .pbtn { margin-top: 10px; }
+
 /* ---- 30-games.css ---- */
 /* Couch Chaos — shared game layout + per-game styles (TV stage units) */
 .game-scene { padding: 30px 60px 34px !important; }
@@ -977,29 +1077,7 @@ body.is-phone { background: linear-gradient(170deg, #2a1764, #160c36 60%); overs
 .pc-text .blank { display: inline-block; min-width: 200px; border-bottom: 8px solid currentColor; margin: 0 8px; }
 
 /* ===== WHO'S MOST LIKELY ===== */
-.likely { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.lk-write { margin: auto; text-align: center; max-width: 1300px; }
-.lk-write h1 { font-size: 90px; margin: 10px 0 20px; } .lk-write p { font-size: 36px; color: var(--muted); line-height: 1.4; } .lk-write b { color: #fff; }
-.lk-q { text-align: center; margin: auto 0; padding: 0 40px; }
-.lk-pre { font-family: var(--fh); font-size: 54px; color: #ff9fe0; font-weight: 600; }
-.lk-text { font-family: var(--fh); font-weight: 700; font-size: 110px; line-height: 1.08; text-shadow: 0 8px 0 rgba(0, 0, 0, .25); animation: cardIn .7s cubic-bezier(.3, 1.4, .5, 1) both; }
-.lk-text.fit1 { font-size: 92px; } .lk-text.fit2 { font-size: 78px; } .lk-text.fit3 { font-size: 64px; }
-.lk-by { margin-top: 16px; font-size: 26px; color: var(--muted); }
-.lk-q.small { margin: 0 0 10px; } .lk-q.small .lk-pre { font-size: 34px; } .lk-q.small .lk-text { font-size: 60px; animation: none; }
-.lk-stage { flex: 1; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 10px 0 50px; min-height: 0; }
-.lk-cand { --cs: 130px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; transition: transform .6s cubic-bezier(.3, 1.5, .5, 1), opacity .5s, filter .5s; flex: 0 1 calc(var(--cs) * 1.35); min-width: 0; }
-.lk-cand .av { --s: var(--cs); }
-.lk-stack { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; gap: 4px; margin-bottom: 12px; width: 100%; max-width: 230px; min-height: 60px; }
-.lk-tok { width: 50px; height: 50px; animation: tokIn .45s cubic-bezier(.3, 1.8, .5, 1) both; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .3)); }
 @keyframes tokIn { from { opacity: 0; transform: translateY(-200px) scale(1.6) rotate(-30deg); } }
-.lk-count { position: absolute; top: auto; bottom: calc(var(--cs) * .85); right: 4px; background: var(--yellow); color: var(--ink); font-family: var(--fh); font-weight: 700; font-size: 32px; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); box-shadow: 0 3px 0 rgba(0, 0, 0, .3); z-index: 2; }
-.lk-count.on { transform: scale(1); }
-.lk-cand.loser { opacity: .3; filter: grayscale(.8); transform: scale(.88); }
-.lk-cand.winner { transform: scale(1.22) translateY(-14px); z-index: 3; }
-.lk-cand.winner .av-img { animation: idle 1s ease-in-out infinite; }
-.lk-crown { position: absolute; bottom: calc(var(--cs) * 1.02); font-size: calc(var(--cs) * .5); font-family: var(--emoji); display: none; z-index: 4; }
-.lk-cand.winner .lk-crown { display: block; animation: crownDrop .6s cubic-bezier(.3, 1.8, .5, 1) both; }
-.lk-cand.winner .lk-stack { opacity: 0; }
 @keyframes crownDrop { from { transform: translateY(-300px); opacity: 0; } }
 
 /* ===== PUNCHLINE ===== */
@@ -1281,8 +1359,6 @@ body.is-phone { background: linear-gradient(170deg, #2a1764, #160c36 60%); overs
 .fo-opts.n9 .fo-text, .fo-opts.n10 .fo-text, .fo-opts.n11 .fo-text, .fo-opts.n12 .fo-text, .fo-opts.n13 .fo-text { font-size: 30px; }
 .fo-opts.n9 .fo-opt, .fo-opts.n10 .fo-opt, .fo-opts.n11 .fo-opt, .fo-opts.n12 .fo-opt, .fo-opts.n13 .fo-opt { min-height: 76px; padding: 12px 18px; }
 
-.lk-stage.two { flex-wrap: wrap; align-content: center; row-gap: 26px; padding-left: 4%; padding-right: 4%; }
-.lk-stage.two .lk-cand { flex-basis: calc(100% / 8.6); }
 
 /* ===== SKETCH RACE ===== */
 .sr { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -5297,7 +5373,7 @@ button.title-hall { cursor: pointer; font: inherit; color: var(--muted); }
 <body>
 <div id="app"></div>
 <script>
-/* Couch Chaos v2.2 (built 2026-11-25) — one file: the TV board and every phone controller. */
+/* Couch Chaos v2.2 (built 2026-11-29) — one file: the TV board and every phone controller. */
 /* ---- 00-util.js ---- */
 /* Couch Chaos — shared helpers */
 'use strict';
@@ -7387,7 +7463,7 @@ const PARTY_PATTERN = ['action', 'brains', 'tension', 'chill', 'action', 'brains
 const NEW_GAMES = ['clockwork', 'watchstep', 'switchback', 'owngoal', 'trapdoor', 'oddline', 'holdout', 'hairpin', 'afteryou', 'stitchup', 'quality', 'offwall', 'backseat'];
 function isNewGame(id) { return NEW_GAMES.includes(id) && !usedSet('played').has(id); }
 /** Reworked games wear an UPDATED badge until played again on this TV (the played set is cleared for them once). */
-const UPDATED_GAMES = ['lifeboats', 'sneak', 'hexfall'];
+const UPDATED_GAMES = ['likely'];
 function isUpdatedGame(id) {
   if (!UPDATED_GAMES.includes(id)) return false;
   const seen = usedSet('updated-seen');
@@ -8352,7 +8428,8 @@ const AWARDS = [
   { key: 'mindPoints', icon: '🔮', title: 'Mind Reader', desc: n => `${fmtNum(n)} Mind Meld points` },
   { key: 'duelWins', icon: '🤠', title: 'Fastest in the West', desc: n => `won ${plural(n, 'duel')}` },
   { key: 'majority', icon: '🧠', title: 'Herd Mentality', desc: n => `voted with the crowd ${plural(n, 'time')}` },
-  { key: 'mostVoted', icon: '👀', title: 'Most Likely To… Everything', desc: n => `topped ${plural(n, 'Most Likely vote')}` },
+  { key: 'mostVoted', icon: '👀', title: 'Most Likely To… Everything', desc: n => `won ${plural(n, 'title')} in Who's Most Likely` },
+  { key: 'lkSelf', icon: '🪞', title: 'Self-Aware', desc: n => `guessed their own title ${plural(n, 'time')}` },
   { key: 'chainsNailed', icon: '📞', title: 'Crystal Clear', desc: n => `part of ${plural(n, 'perfect telephone chain')}` },
   { key: 'trivia', icon: '📚', title: 'Certified Know-It-All', desc: n => `${plural(n, 'trivia answer')} right` },
   { key: 'vaultSniffs', icon: '🕵️', title: 'Mole Hunter', desc: n => `named the mole ${plural(n, 'time')} in Vault Crew` },
@@ -8875,405 +8952,406 @@ const G = {
 ;
 /* ---- 21-likely.js ---- */
 /*
- * WHO'S MOST LIKELY — "Who's most likely to … ?"  Everyone votes for a player.
- * Points for voting with the crowd. Players can add their own questions first.
+ * WHO'S MOST LIKELY — the group poll (rebuilt 29 Nov 2026 on the owner's request: "like the Google Forms trend").
+ *  1. Optional: everyone can add ONE question of their own ("Who's the loudest?"); up to three make it in.
+ *  2. The form: everyone answers the same ~10 "Who's the…?" questions on their phone, at their own pace, by tapping a
+ *     player. Answers are ANONYMOUS: nobody ever sees who picked whom, and all points are paid at the very end so the
+ *     scoreboard can't give a vote away either.
+ *  3. Guess your title: which question do you think you'll top?
+ *  4. The results, one question at a time: every bar grows at the same speed and they stop one by one — the last bar
+ *     still growing is the winner. Close races first, landslides and the room's own questions later; the last
+ *     result counts double.
+ *  5. Titles: everyone's titles on one screen, with the points.
+ * Points: +150 for each result where your pick topped the vote (x2 on the last one), +300 for guessing your own title,
+ * +15 for every vote you received.
  */
-const LIKELY_PROMPTS = [
-  'fall asleep first at a family gathering',
-  'arrive last to every family gathering and blame the traffic',
-  'leave every family gathering with a bag of leftovers',
-  'get stuck in a forty-minute goodbye at the front door',
-  'know all the family news before anyone else',
-  'secretly be their mum\'s favourite',
-  'become the family\'s unofficial tech support',
-  'call their mum to ask how long to cook rice',
-  'hide in the kitchen to avoid small talk with relatives',
-  'end up organising every family get-together',
-  'call the front seat before they\'ve even put their shoes on',
-  'hog the AC remote all summer',
-  'turn the AC down to 16 when nobody\'s looking',
-  'take the biggest piece and act innocent',
-  'eat the last piece of dessert without asking',
-  'bribe a younger cousin to do their chores',
-  'get sent to the shop for one thing and come back with ten',
-  'pretend to be asleep to get out of helping',
-  'disappear the moment it\'s time to wash up',
-  'offer to help tidy up and carry exactly one cup',
-  'say "five more minutes" every time it\'s time to leave',
-  'be on their phone in the middle of the family photo',
-  'take all the family photos and appear in none of them',
-  'win every family argument just by being the loudest',
-  'still hold a grudge about a game of cards from years ago',
-  'start an argument about who broke something when they were kids',
-  'remember every childhood story differently from everyone else',
-  'dodge every question an auntie asks by changing the subject',
-  'start a fight over whose mum is the best cook',
-  'keep plastic bags inside another plastic bag',
-  'store leftovers in old ice cream tubs',
-  'still fear their mum\'s "we\'ll talk about this at home" look',
-  'snitch on a sibling to save themselves',
-  'eat the biscuits that were meant for guests',
-  'reply to the family group chat three days later',
-  'mute the family group chat and miss something important',
-  'send a voice note that lasts eleven minutes',
-  'reply "ok" to a really long message',
-  'send a message to the wrong group chat',
-  'forward a "breaking news" message without checking it',
-  'have 2,000 unread messages and feel totally fine',
-  'live on 1% battery for an entire day',
-  'use their phone torch to look for their phone',
-  'have the highest screen time in this room',
-  'text "on my way" while still in bed',
-  'reply with a thumbs-up to absolutely everything',
-  'have 40,000 photos on their phone',
-  'take 50 photos to get one good one',
-  'type a reply, delete it, and never send anything',
-  'answer every phone call with "what\'s wrong?"',
-  'ignore a call and then text "what\'s up?" straight away',
-  'keep their phone on silent permanently',
-  'borrow a charger and never give it back',
-  'become a millionaire and still ask to borrow a charger',
-  'crack the screen on a brand-new phone on day one',
-  'keep using a phone with a completely shattered screen',
-  'have a drawer full of mystery cables',
-  'start a group chat and never say a word in it',
-  'correct someone\'s spelling in the group chat',
-  'fall for a scam text about a missing parcel',
-  'know everyone\'s Wi-Fi password except their own',
-  'order the same thing at every restaurant',
-  'say "I\'m not hungry" and then eat half of everyone\'s food',
-  'steal chips off everyone else\'s plate',
-  'order for the whole table without asking anyone',
-  'eat something way too spicy and pretend it\'s fine',
-  'put hot sauce on absolutely everything',
-  'photograph every meal before anyone is allowed to eat',
-  'burn the rice and blame the pan',
-  'set off the smoke alarm making toast',
-  'open the fridge every ten minutes hoping something new appeared',
-  'hide the good snacks so nobody else can find them',
-  'eat someone else\'s leftovers and deny everything',
-  'order a takeaway when the fridge is full of food',
-  'pick the restaurant and then complain about it',
-  'say "anywhere is fine" and then reject every suggestion',
-  'take the last slice and leave a tiny corner "for someone else"',
-  'keep a secret stash of chocolate',
-  'pass off a shop-bought dessert as homemade',
-  'order the spiciest thing on the menu just to prove a point',
-  'eat food off the floor and quote the five-second rule',
-  'cook a massive meal and leave the kitchen a disaster',
-  'rage-quit a game and blame the controller',
-  'blame lag every time they lose',
-  'stay up until 4 a.m. for "one more game"',
-  'spend real money on an outfit in a free game',
-  'trash-talk the whole game and then lose',
-  'refuse to play anything they\'re not already good at',
-  'pause an online game and be shocked when it keeps going',
-  'win a game they\'ve never played before',
-  'quit a board game the moment they start losing',
-  'cheat at cards and deny it forever',
-  'still be bitter about a console football match from years ago',
-  'carry the team and remind everyone for a week',
-  'shout at a mobile game in public',
-  'take this game way too seriously',
-  'accuse everyone of cheating the moment they lose',
-  'flip the board when the game isn\'t going their way',
-  'practise a game in secret just to beat everyone here',
-  'argue with the referee through the TV',
-  'know a footballer\'s stats better than their own phone number',
-  'support a team purely because of the kit',
-  'switch teams the moment their club starts losing',
-  'insist they could have gone pro',
-  'sign up for the gym and go twice',
-  'pull a muscle getting off the sofa',
-  'join a gym and make it their whole personality',
-  'predict every score and get every one wrong',
-  'commentate on a match louder than the actual commentators',
-  'celebrate a goal like they scored it themselves',
-  'get injured in the first five minutes of five-a-side',
-  'treat a kickabout in the park like a cup final',
-  'turn up to a kickabout in full pro kit',
-  'buy expensive trainers and refuse to wear them outside',
-  'blame the pitch, the ball and the weather after losing',
-  'watch a penalty shootout through their fingers',
-  'get lost even with Google Maps',
-  'take a "shortcut" that adds an hour to the journey',
-  'get caught by a speed camera in their first week of driving',
-  'spend 20 minutes parking in a huge empty space',
-  'park across two spaces and walk off proudly',
-  'drive around with the petrol light on for days',
-  'take over the car music and refuse to share',
-  'fall asleep in the car within five minutes',
-  'shout at other drivers who can\'t hear them',
-  'sit in the car for ten minutes before going inside',
-  'beep the horn the second the light turns green',
-  'clean their car more often than their room',
-  'be the worst backseat driver in the family',
-  'argue with the satnav and lose',
-  'stop at every petrol station on a road trip for snacks',
-  'arrive at the airport four hours early',
-  'sprint to the gate as the doors are closing',
-  'clap when the plane lands',
-  'lose their passport on holiday',
-  'pack three suitcases for a weekend trip',
-  'pack for a week and still forget their charger',
-  'plan a holiday itinerary down to the minute',
-  'get pulled aside at airport security every time',
-  'fall asleep on a stranger\'s shoulder on a plane',
-  'treat the hotel breakfast like a competition',
-  'take every hotel freebie, including the slippers',
-  'come back from a week abroad with a new accent',
-  'become best friends with the taxi driver',
-  'try to haggle in a shop with fixed prices',
-  'bring back a fridge magnet from every country',
-  'start packing an hour before the flight',
-  'check the gate number fifty times',
-  'get jet lag from a one-hour time difference',
-  'get genuinely excited about airline food',
-  'stand up the moment the plane stops moving',
-  'press snooze ten times',
-  'fall asleep during a film they picked',
-  'say "I\'m just resting my eyes" and start snoring',
-  'still be awake at 3 a.m. scrolling',
-  'take a nap and wake up not knowing what day it is',
-  'sleep straight through an earthquake',
-  'set seven alarms and sleep through all of them',
-  'say "five minutes away" when they haven\'t left the house',
-  'turn up an hour early to everything',
-  'be the reason the whole group is late',
-  'have been the teacher\'s favourite at school',
-  'start an assignment the night before it\'s due',
-  'vanish for the whole group project and reappear for the presentation',
-  'do the whole group project alone and bring it up for years',
-  'copy someone\'s homework and get a better mark than them',
-  'still have nightmares about an exam they didn\'t revise for',
-  'have been sent out of class for laughing',
-  'have called a teacher "Mum" by accident',
-  'end up being everyone\'s boss one day',
-  'talk confidently in a meeting about completely the wrong thing',
-  'pretend their camera is broken on a video call',
-  'talk for five minutes on mute',
-  'get promoted without anyone knowing what they actually do',
-  'quit their job to open a burger place',
-  'leave everything to the last minute and still pull it off',
-  'buy something useless just because it was on sale',
-  'return almost everything they order online',
-  'track a delivery driver like it\'s a live football match',
-  'keep the box for everything "just in case"',
-  'spend an hour in a shop and buy nothing',
-  'impulse-buy something ridiculous at 2 a.m.',
-  'buy an expensive gadget and use it twice',
-  'wear a hoodie in 40-degree heat',
-  'complain about the cold the moment it drops below 20 degrees',
-  'sleep with the AC on full blast under three blankets',
-  'forget the Wi-Fi password in their own house',
-  'reset their password every time they log in',
-  'break something by "just having a look at it"',
-  'fix anything by turning it off and on again',
-  'try to fix the TV by hitting it',
-  'spend longer setting up a gadget than actually using it',
-  'buy the newest phone the day it comes out',
-  'survive a zombie apocalypse',
-  'be the first one caught in a zombie apocalypse',
-  'survive alone on a desert island',
-  'go viral for completely the wrong reason',
-  'end up on the news for something ridiculous',
-  'get lost in a shopping centre as a grown adult',
-  'secretly be a spy',
-  'win an Olympic medal in a sport nobody\'s heard of',
-  'get taken by aliens and ask them for the Wi-Fi password',
-  'talk their way out of absolutely anything',
-  'write their autobiography at 25',
-  'start a business with a cousin and fall out within a week',
-  'become a local legend in their neighbourhood',
-  'win a cooking competition with their mum\'s recipe',
-  'get stuck in a lift and make friends with everyone in it',
-  'say "it\'s fine" when it is very much not fine',
-  'laugh at the worst possible moment',
-  'wave back at someone who was waving at someone else',
-  'walk straight into a glass door',
-  'hold the door for someone who is way too far away',
-  'apologise to a piece of furniture they bumped into',
-  'pretend to remember someone who clearly remembers them',
-  'get someone\'s name wrong for years',
-  'look something up mid-argument to prove a point',
-  'win an argument they were completely wrong about',
-  'never admit they were wrong',
-  'turn every story into a 20-minute saga',
-  'start every other sentence with "fun fact"',
-  'talk all the way through a film',
-  'spoil the ending of a film by accident',
-  'read the instructions only after it breaks',
-  'give the best advice and never follow it',
-  'stay calm when everything goes wrong',
-  'panic about something that hasn\'t happened yet',
-  'have strong opinions about how to load the dishwasher',
-  'make a little noise every time they sit down',
-  'mispronounce a word for years without noticing',
-  'give a ten-minute answer to a yes-or-no question',
-  'interrupt a story to correct one tiny detail',
-  'always know someone who can get it cheaper',
-  'make a five-year plan in a colour-coded spreadsheet',
-  'say "I told you so" and enjoy it far too much',
-  'be the first to volunteer and the last to turn up',
-  'give directions using landmarks that closed years ago',
-  'still talk about something that happened in 2012',
-  'organise a trip and then not come on it',
+const LIKELY_QS = [
+  // the classics
+  'Who\'s the funniest here?', 'Who\'s secretly everyone\'s favourite?', 'Who\'s the most dramatic?', 'Who\'s the worst driver?',
+  'Who\'s most likely to get arrested for something really stupid?', 'Who exaggerates the most when telling a story?',
+  'Who would you call first in an emergency?', 'Who\'s the loudest?', 'Who\'s the biggest rage-baiter?',
+  'Who wouldn\'t last a day in a zombie apocalypse?', 'Who has the most aura?', 'Who never answers their phone?',
+  'Who\'s most likely to start beef with a child?', 'Who has the worst memory?', 'Who\'s most likely to get scammed?',
+  'Who always picks up on the first ring?', 'Who can\'t let anything slide without a comment?',
+  // habits
+  'Who\'s the biggest overthinker?', 'Who takes the longest to get ready?', 'Who\'s always late, with a new excuse every time?',
+  'Who\'s the worst at keeping a secret?', 'Who\'s the pickiest eater?', 'Who sends the longest voice notes?',
+  'Who leaves people on read the most?', 'Who could fall asleep anywhere?', 'Who has the worst sense of direction?',
+  'Who could lie to your face and you\'d never know?', 'Who\'s most likely to cry at a film?', 'Who\'s the unofficial tech support?',
+  'Who has 200 tabs open right now?', 'Who\'s most likely to send a message to the wrong group chat?', 'Who takes the most selfies?',
+  'Who takes the worst photos of other people?', 'Who has the best comebacks?', 'Who\'s the hardest to buy a present for?',
+  'Who\'s the snack thief?', 'Who has the most screen time?', 'Who\'s the worst backseat driver?', 'Who walks the slowest?',
+  'Who sends the driest texts?', 'Who uses the most emojis?', 'Who has the most contagious laugh?', 'Who\'s the most competitive?',
+  'Who\'s most likely to rage-quit a game?', 'Who always blames the lag?', 'Who gives the worst advice?', 'Who gives the best advice?',
+  'Who could sleep through an earthquake?', 'Who\'s the clumsiest?', 'Who trips over absolutely nothing?', 'Who\'s the most stubborn?',
+  'Who never admits they\'re wrong?', 'Who\'d last the shortest without Wi-Fi?', 'Who knows all the gossip first?',
+  'Whose face gives everything away?', 'Who orders the same thing every single time?', 'Who takes forever to order?',
+  'Who argues with the referee through the TV?', 'Who\'s most likely to cheat at a board game?', 'Who googles everything mid-argument?',
+  'Who\'s the biggest know-it-all?', 'Who\'s the easiest to annoy?', 'Who\'s impossible to annoy?', 'Who has the loudest sneeze?',
+  'Who\'s most likely to lose their keys today?', 'Who\'s most likely to forget someone\'s birthday?', 'Who remembers everything you\'ve ever said?',
+  'Who says "five minutes away" while still at home?', 'Who talks to their plants like people?', 'Who has the most random hobbies?',
+  'Who\'s the hardest to wake up?', 'Who goes to the gym just to take a selfie?', 'Who\'s the most chill?', 'Who has the worst handwriting?',
+  'Who\'s always hungry?', 'Who\'s the worst at saving money?', 'Who\'s the first to fall asleep on a road trip?', 'Who hogs the AC remote?',
+  // put on the spot
+  'Who\'s the main character?', 'Who\'s the NPC?', 'Who\'s the biggest drama magnet?', 'Who would win an arm wrestle?',
+  'Who would lose a fight to a goose?', 'Who\'s most likely to become famous?', 'Who\'s most likely to go viral for the wrong reason?',
+  'Who\'s the worst loser at games?', 'Who gloats the most after winning?', 'Who\'d survive longest on a desert island?',
+  'Who\'d be the first to panic if the lift got stuck?', 'Who\'s most likely to win a cooking competition?', 'Who could burn water?',
+  'Who\'d make the worst teacher?', 'Who\'d make the best boss?', 'Who\'s most likely to start a business that lasts a week?',
+  'Who\'s most likely to become a millionaire?', 'Who would spend a million the fastest?', 'Who\'s most likely to talk their way out of a speeding ticket?',
+  'Who\'s most likely to get a speeding ticket?', 'Who\'d win a survival show?', 'Who\'d be the first one out on a survival show?',
+  'Who\'s the best dressed?', 'Who\'s most likely to be a secret agent?', 'Who\'d be the villain in a film?', 'Who\'d make the best detective?',
+  'Who\'s the most dramatic when they\'re ill?', 'Who would you trust with your phone unlocked?', 'Who would you never trust with your phone unlocked?',
+  'Who\'s most likely to become a meme?', 'Who\'d be the worst person to be stuck in traffic with?', 'Who\'d be the best person to be stuck in traffic with?',
+  'Who\'s most likely to pretend to be busy?', 'Who\'d adopt ten cats?', 'Who\'d be a terrible astronaut?', 'Who\'s the hype person?',
+  'Who\'d survive the longest in a horror film?', 'Who\'d be the first to go in a horror film?', 'Who\'s the worst at parking?',
+  'Who\'s most likely to get lost in a shopping centre?', 'Who\'d get kicked out of a library?', 'Who has the best taste in music?',
+  'Who\'s the worst singer, and doesn\'t know it?', 'Who\'s most likely to fight a vending machine?', 'Who\'d win a staring contest?',
+  'Who\'s the favourite child at home?', 'Who would survive a week with no phone?', 'Who\'s most likely to laugh at the worst possible moment?',
 ];
 
 GAMES.push({
-  id: 'likely', name: 'Who\'s Most Likely', icon: '👉', color: ['#ff6fcf', '#b65cff'],
-  tagline: 'Name names! Vote for who fits best — and score by siding with the room.',
-  skill: 'Knowing each other', min: 3, max: 16, mins: 3,
+  id: 'likely', name: 'Who\'s Most Likely', icon: '👉', color: ['#b56aa6', '#6a50b8'],
+  tagline: 'Fill in a secret poll about the room: the loudest, the worst driver, the biggest liar. Then the results come in, one by one.',
+  skill: 'Knowing each other', min: 3, max: 16, mins: 4,
   rules: [
-    ['✍️', 'First, everyone can write their <b>own</b> "most likely to…" question.'],
-    ['👉', 'A question appears. <b>Vote</b> for the player who fits it best (yes, you can pick yourself).'],
-    ['🧠', 'Score points for voting with the <b>majority</b>. Last question is worth double!'],
+    ['✍️', 'Add your own question if you like, then answer the <b>form</b> on your phone: tap a player for each question. It\'s <b>anonymous</b>.'],
+    ['🎯', 'Guess which <b>title</b> you\'ll get yourself. Then watch the results come in on the TV, one question at a time.'],
+    ['🧠', 'Score for every result where <b>your pick won</b>, for guessing your own title, and for every vote you get. All paid at the end.'],
   ],
   create() { return new LikelyGame(); },
 });
 
+/** "the loudest" -> "Who's the loudest?" ; "who would cry first" -> "Who would cry first?" */
+function lkNorm(raw) {
+  let t = String(raw || '').replace(/\s+/g, ' ').trim().replace(/[?!.…\s]+$/, '').trim();
+  if (!t) return '';
+  if (/^who'?s\b/i.test(t)) t = 'Who\'s' + t.replace(/^who'?s/i, '');
+  else if (/^who\b/i.test(t)) t = 'Who' + t.slice(3);
+  else t = 'Who\'s ' + (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  return t.slice(0, 80) + '?';
+}
+/** "Who's the worst driver?" -> "The worst driver" (for title chips); other shapes stay as they are. */
+function lkShort(q) {
+  const t = String(q).replace(/\?$/, '');
+  const m = t.match(/^who'?s (.+)$/i);
+  return m ? m[1][0].toUpperCase() + m[1].slice(1) : t;
+}
+
 class LikelyGame extends Game {
   constructor() {
     super();
-    this.custom = new Map();     // pid -> text
-    this.rounds = [];
-    this.round = -1;
-    this.votes = new Map();
+    this.custom = new Map();     // pid -> written question (or '__skip__')
+    this.qs = [];                // [{ text, by? }]
+    this.ans = new Map();        // pid -> [pid | '-' | null] per question   (never sent to anyone but its owner)
+    this.guess = new Map();      // pid -> question index
     this.used = usedSet('likely');
+    this.order = []; this.ri = -1; this.stage = 'bars';
+    this.got = new Map();
   }
+
   async begin() {
-    // 1) write your own
+    const e = Host.epoch;
+    // 1) write your own (optional)
     this.phaseTo('write');
     Sound.music('think');
-    await this.timed(45, () => this.allIn(this.custom));
-    // build the question list
-    const n = this.len(5, 7, 10);
-    const mine = shuffle([...this.custom.entries()].filter(([, t]) => t && t !== '__skip__'));
-    const own = mine.slice(0, Math.max(0, n - 2)).map(([pid, t]) => ({ text: t, by: pid }));
-    const bank = drawFrom(LIKELY_PROMPTS, n - own.length, this.used).map(t => ({ text: t }));
-    this.rounds = shuffle(own.concat(bank));
-    // 2) rounds
-    for (this.round = 0; this.round < this.rounds.length; this.round++) {
-      const last = this.round === this.rounds.length - 1;
-      this.votes = new Map();
-      this.phaseTo('vote');
-      Sound.music('tense');
-      if (last) { UI.banner('FINAL QUESTION!', 'yellow', 1400); Sound.sfx('stab'); }
-      Sound.say('Who\'s most likely to ' + this.q.text + '?');
-      await this.timed(last ? 22 : 18, () => this.allIn(this.votes));
-      this.phaseTo('reveal');
-      Sound.music(null);
-      await this.reveal(last);
-      await this.sleep(1200);
+    await this.timed(this.len(25, 30, 35), () => this.allIn(this.custom));
+    if (e !== Host.epoch) return;
+    this.buildForm();
+    // 2) the form
+    this.phaseTo('form');
+    Sound.music('think');
+    Sound.say('Fill in the form. Nobody will see who you picked.');
+    this.botsAnswer();
+    const N = this.roster.length;
+    await this.timed(Math.round(this.qs.length * 6.5 + 10 + Math.max(0, N - 9) * 1.5), () => this.active().every(p => this.finished(p.pid)));
+    if (e !== Host.epoch) return;
+    clearInterval(this.botIv);
+    // 3) guess your title
+    this.tally();
+    if (!this.order.length) { UI.banner('Nobody answered!', 'red', 1800); await this.sleep(2000); if (e !== Host.epoch) return; this.finish(); return; }
+    this.phaseTo('guess');
+    Sound.say('Which title do you think you\'ll get?');
+    await this.timed(this.len(15, 18, 22), () => this.allIn(this.guess));
+    if (e !== Host.epoch) return;
+    // 4) the results
+    Sound.music('tense');
+    for (this.ri = 0; this.ri < this.order.length; this.ri++) {
+      await this.revealOne(this.ri === this.order.length - 1);
+      if (e !== Host.epoch) return;
     }
+    // 5) titles + points
+    Sound.music(null);
+    this.payOut();
+    this.phaseTo('titles');
+    Sound.sfx('fanfare');
+    FX.confetti(90);
+    await this.sleep(Math.min(13000, 9000 + 250 * N));
+    if (e !== Host.epoch) return;
     this.finish();
   }
-  get q() { return this.rounds[this.round] || { text: '' }; }
+
+  buildForm() {
+    const n = this.len(8, 10, 12);
+    const mine = shuffle([...this.custom.entries()].filter(([, t]) => t && t !== '__skip__'));
+    const own = mine.slice(0, Math.min(3, n - 5)).map(([pid, t]) => ({ text: t, by: pid }));
+    const bank = drawFrom(LIKELY_QS, n - own.length, this.used).map(t => ({ text: t }));
+    this.qs = shuffle(own.concat(bank));
+    // hidden "reputation" per question so bots pick like a room would (some names keep coming up)
+    this.qw = this.qs.map(() => new Map(this.roster.map(pid => [pid, 0.2 + 14 * Math.pow(Math.random(), 4)])));
+    this.roster.forEach(pid => this.ans.set(pid, this.qs.map(() => null)));
+  }
+  finished(pid) { const a = this.ans.get(pid); return !!a && a.every(x => x != null); }
+  setAns(pid, i, pick) { const a = this.ans.get(pid); if (a && i >= 0 && i < a.length) a[i] = pick; }
+
+  /* ---------------- bots: answer the form at a human-ish pace ---------------- */
+  botsAnswer() {
+    const fast = params.has('fast') ? 0.35 : 1, t0 = Date.now(), e = Host.epoch;
+    const plan = new Map(this.players.filter(p => p.isBot).map(p => [p.pid, { next: 0, at: t0 + rndf(2500, 6000) * fast, pace: rndf(1800, 4200) * fast }]));
+    clearInterval(this.botIv);
+    this.botIv = setInterval(() => {
+      if (e !== Host.epoch || this.phase !== 'form') { clearInterval(this.botIv); return; }
+      const now = Date.now(); let changed = false;
+      plan.forEach((s, pid) => {
+        while (s.next < this.qs.length && now >= s.at) { this.setAns(pid, s.next, this.botPick(pid, s.next)); s.next++; s.at += s.pace * rndf(0.6, 1.4); changed = true; }
+      });
+      if (changed) this.checkDone();
+    }, 400);
+  }
+  botPick(pid, i) {
+    const w = [...this.qw[i].entries()].map(([id, x]) => [id, id === pid ? x * 0.5 : x]);
+    let r = Math.random() * w.reduce((s, [, x]) => s + x, 0);
+    for (const [id, x] of w) { r -= x; if (r <= 0) return id; }
+    return w[w.length - 1][0];
+  }
+
+  /* ---------------- counting ---------------- */
+  tally() {
+    this.res = this.qs.map((q, i) => {
+      const counts = new Map(); let total = 0;
+      this.ans.forEach(a => { const t = a[i]; if (t && t !== '-' && this.roster.includes(t)) { counts.set(t, (counts.get(t) || 0) + 1); total++; } });
+      const top = Math.max(0, ...counts.values());
+      const tied = top ? [...counts.keys()].filter(id => counts.get(id) === top) : [];
+      // a two-way tie shares the title; three or more level at the top is "too close to call": no title, no points
+      const winners = tied.length <= 2 ? tied : [];
+      return { i, q, counts, total, top, tied, winners, close: tied.length > 2, share: total ? top / total : 0 };
+    });
+    // close races first; the room's own questions and the landslides towards the end
+    this.order = this.res.filter(r => r.total > 0).sort((a, b) => (a.share + (a.q.by ? 0.15 : 0)) - (b.share + (b.q.by ? 0.15 : 0)));
+  }
+  payOut() {
+    const last = this.order[this.order.length - 1];
+    const pts = new Map(this.roster.map(id => [id, 0])), right = new Map(), got = new Map();
+    this.order.forEach(r => {
+      const per = r === last ? 300 : 150;
+      this.ans.forEach((a, pid) => { if (r.winners.includes(a[r.i])) { pts.set(pid, pts.get(pid) + per); right.set(pid, (right.get(pid) || 0) + 1); } });
+      r.counts.forEach((n, pid) => pts.set(pid, pts.get(pid) + 15 * n));
+    });
+    this.guessOk = new Set();
+    this.guess.forEach((i, pid) => { const r = this.res[i]; if (r && r.winners.includes(pid)) { pts.set(pid, pts.get(pid) + 300); this.guessOk.add(pid); Host.stat(pid, 'lkSelf'); } });
+    pts.forEach((n, pid) => {
+      if (!Host.get(pid)) return;
+      got.set(pid, n ? Host.award(pid, n) : 0);
+      if (right.get(pid)) Host.stat(pid, 'majority', right.get(pid));
+    });
+    this.got = got;
+    this.right = right;
+  }
+  titlesOf(pid) { return this.order.filter(r => r.winners.includes(pid)).map(r => r.q.text); }
+
+  /* ---------------- one result on the TV ---------------- */
+  async revealOne(last) {
+    const e = Host.epoch, r = this.order[this.ri];
+    this.stage = 'bars';
+    this.phaseTo('reveal');
+    Sound.say(r.q.text);
+    await this.sleep(1300);
+    if (e !== Host.epoch) return;
+    const rows = this.rowsOf(r).shown;
+    const u = clamp(2600 / r.top, 260, 650);          // ms per vote: every bar grows at the same speed
+    Sound.sfx('drumroll', Math.min(3, (r.top * u) / 1000 + 0.3));
+    rows.forEach(row => {
+      const el = document.querySelector(`.lkf-row[data-pid="${row.pid}"]`); if (!el) return;
+      const fill = el.querySelector('.lkf-fill'), num = el.querySelector('.lkf-n');
+      fill.style.transition = `width ${row.n * u}ms linear`;
+      fill.style.width = (row.n / r.top * 100) + '%';
+      setTimeout(() => { if (e !== Host.epoch) return; num.classList.add('on'); el.classList.add('stop'); if (row.n < r.top) Sound.sfx('tick'); }, row.n * u);
+    });
+    await this.sleep(r.top * u + 350);
+    if (e !== Host.epoch) return;
+    // the verdict
+    $$('.lkf-row').forEach(el => el.classList.add(r.winners.includes(el.dataset.pid) ? 'win' : r.tied.includes(el.dataset.pid) ? 'tie' : 'lose'));
+    const names = r.winners.map(id => Host.get(id)).filter(Boolean).map(p => p.name);
+    const v = $('#lkf-verdict');
+    if (v) v.innerHTML = r.close ? `🤷 Too close to call <span>· ${plural(r.top, 'vote')} each for ${r.tied.length} players</span>`
+      : r.winners.length > 1
+      ? `🤝 It's a tie! ${names.map(n => `<b>${esc(n)}</b>`).join(' & ')} <span>· ${plural(r.top, 'vote')} each</span>`
+      : `🏆 <b>${esc(names[0] || '')}</b> <span>· ${r.top} of ${r.total} votes</span>`;
+    if (v) v.classList.add('on');
+    Sound.sfx(r.close ? 'wrong' : 'fanfare');
+    Sound.say(r.close ? 'Too close to call!' : names.join(' and ') + '!');
+    r.winners.forEach(id => { Host.title(id, r.q.text); Host.stat(id, 'mostVoted'); const el = document.querySelector(`.lkf-row[data-pid="${id}"]`); if (el) FX.burstAt(el.querySelector('.lkf-who'), 40, 7); });
+    this.stage = 'verdict';
+    Host.sync();
+    await this.sleep(last ? 3400 : 2500);
+  }
+  rowsOf(r) {
+    const all = [...r.counts.entries()].map(([pid, n]) => ({ pid, n })).sort((a, b) => b.n - a.n || this.roster.indexOf(a.pid) - this.roster.indexOf(b.pid));
+    const shown = all.slice(0, 6), rest = all.slice(6);
+    shown.sort((a, b) => this.roster.indexOf(a.pid) - this.roster.indexOf(b.pid));   // stable order: no peeking at who's top
+    return { shown, rest };
+  }
 
   /* ---------------- phone ---------------- */
   pview(p) {
     if (this.phase === 'write') {
       const t = this.custom.get(p.pid);
-      if (t) return { type: 'wait', vid: this.vid('done'), icon: t === '__skip__' ? '👌' : '✍️', msg: t === '__skip__' ? 'Skipped!' : 'Question added!', sub: 'Waiting for the others…' };
-      return { type: 'text', vid: this.vid(), kicker: 'Write your own question', prompt: 'Who\'s most likely to…', placeholder: '…get lost even with Google Maps', max: 70,
-        ideas: drawFrom(LIKELY_PROMPTS, 12), button: 'Add it', skip: true, note: 'Optional — cheeky is good, cruel is not. Or tap 💡 for an idea.',
-        bot: Math.random() < 0.5 ? { a: { k: 'skip' }, d: [2000, 5000] } : { a: { k: 'text', text: pick(LIKELY_PROMPTS) }, d: [4000, 12000] } };
+      if (t) return { type: 'wait', vid: this.vid('done'), icon: t === '__skip__' ? '👌' : '✍️', msg: t === '__skip__' ? 'Skipped!' : 'Question added!', sub: t === '__skip__' ? 'Waiting for the others…' : t };
+      return { type: 'text', vid: this.vid(), kicker: 'Optional · add a question to the form', prompt: 'Who\'s the… / Who would…', placeholder: 'Who\'s the worst at parking?', max: 70,
+        ideas: drawFrom(LIKELY_QS, 12), button: 'Add it', skip: true, note: 'Up to three of yours make it in. Cheeky is good, cruel is not.',
+        bot: { a: { k: 'skip' }, d: [1500, 4000] } };
     }
-    if (this.phase === 'vote') {
-      return { type: 'players', vid: this.vid(this.round), kicker: `Question ${this.round + 1} of ${this.rounds.length}`, prompt: 'Who\'s most likely to ' + this.q.text + '?',
-        players: Host.cards(this.roster), selected: this.votes.get(p.pid) || null, changeable: true };
+    if (this.phase === 'form') {
+      return { type: 'likely', vid: this.vid(), qs: this.qs.map(q => q.text), players: Host.cards(this.roster), mine: (this.ans.get(p.pid) || []).slice() };
     }
-    if (this.phase === 'reveal') return { type: 'wait', vid: this.vid(this.round), icon: '🥁', msg: 'The votes are in…', sub: 'Look at the TV!', react: true };
+    if (this.phase === 'guess') {
+      const g = this.guess.get(p.pid);
+      const best = this.res ? this.res.filter(r => r.counts.get(p.pid)).sort((a, b) => b.counts.get(p.pid) - a.counts.get(p.pid))[0] : null;
+      const botId = String(best && Math.random() < 0.35 ? best.i : rnd(this.qs.length));
+      return { type: 'choice', vid: this.vid(), kicker: 'Guess your title · +300 if you\'re right', prompt: 'Which one do you think you\'ll top?',
+        options: this.qs.map((q, i) => ({ id: String(i), label: q.text })), selected: g != null ? String(g) : null, changeable: true,
+        bot: { a: { k: 'choose', id: botId }, d: [2500, 7000] } };
+    }
+    if (this.phase === 'reveal') {
+      const r = this.order[this.ri]; if (!r) return { type: 'wait', vid: this.vid('x'), icon: '🥁', msg: 'Look at the TV!' };
+      if (this.stage !== 'verdict') return { type: 'wait', vid: this.vid(this.ri + ':b'), icon: '🥁', msg: `Result ${this.ri + 1} of ${this.order.length}`, sub: r.q.text, react: true, noTimer: true };
+      const mine = (this.ans.get(p.pid) || [])[r.i], hit = r.winners.includes(mine), last = this.ri === this.order.length - 1;
+      const who = mine && mine !== '-' && Host.get(mine);
+      return { type: 'wait', vid: this.vid(this.ri + ':v'), icon: hit ? '✅' : mine && mine !== '-' ? '🤷' : '🫥',
+        msg: hit ? `You called it! +${last ? 300 : 150}` : r.close ? 'Too close to call' : who ? `You picked ${who.name}` : 'You skipped this one',
+        sub: 'Only you can see this. Points are paid at the end.', react: true, noTimer: true };
+    }
+    if (this.phase === 'titles') {
+      const t = this.titlesOf(p.pid), got = this.got.get(p.pid) || 0;
+      return { type: 'wait', vid: this.vid('t'), icon: t.length ? '🏅' : '😇', msg: t.length ? `${plural(t.length, 'title')} · +${fmtNum(got)}` : `No titles · +${fmtNum(got)}`,
+        sub: t.length ? t.map(lkShort).join(' · ') : 'Suspiciously innocent.', noTimer: true };
+    }
     return null;
   }
   act(p, a) {
     if (this.phase === 'write') {
       if (this.custom.has(p.pid)) return;
       if (a.k === 'skip') this.custom.set(p.pid, '__skip__');
-      else if (a.k === 'text') {
-        let t = String(a.text || '').trim().replace(/^(who'?s|who is)?\s*(most likely to)?\s*/i, '').replace(/\?+$/, '').trim();
-        if (!t) return;
-        this.custom.set(p.pid, t.slice(0, 80));
-      }
+      else if (a.k === 'text') { const t = lkNorm(a.text); if (!t || t.length < 8) return; this.custom.set(p.pid, t); }
+      else return;
       this.checkDone();
-    } else if (this.phase === 'vote' && a.k === 'vote' && this.roster.includes(a.pid)) {
-      if (!this.votes.has(p.pid)) Sound.sfx('vote');
-      this.votes.set(p.pid, a.pid);
+    } else if (this.phase === 'form' && a.k === 'ans') {
+      const i = a.i | 0, pick = a.pid === '-' ? '-' : this.roster.includes(a.pid) ? a.pid : null;
+      if (pick == null || i < 0 || i >= this.qs.length) return;
+      this.setAns(p.pid, i, pick);
+      this.checkDone();
+    } else if (this.phase === 'guess' && a.k === 'choose') {
+      const i = parseInt(a.id, 10);
+      if (!(i >= 0 && i < this.qs.length)) return;
+      if (!this.guess.has(p.pid)) Sound.sfx('vote');
+      this.guess.set(p.pid, i);
       this.checkDone();
     }
   }
 
   /* ---------------- TV ---------------- */
+  qList() {
+    return `<div class="lkf-qs ${this.qs.length > 10 ? 'many' : ''}">${this.qs.map((q, i) => `<div class="lkf-qc ${q.by ? 'own' : ''}" style="--d:${i * 0.05}s"><span>${i + 1}</span><p>${esc(q.text)}</p>${q.by ? '<em>✍️ from the room</em>' : ''}</div>`).join('')}</div>`;
+  }
   tv() {
     if (this.phase === 'write') {
-      return `<div class="likely">${G.topbar('Who\'s Most Likely')}
-        <div class="lk-write"><div class="big-emoji float">✍️</div><h1>Write your own question!</h1>
-        <p>On your phone, finish the sentence <b>"Who's most likely to…"</b> about anyone here.<br>We'll mix them in with ours. (You can skip.)</p></div>
+      return `<div class="lkf">${G.topbar('Who\'s Most Likely')}
+        <div class="lkf-write"><div class="lkf-kick">Step 1 · optional</div><h1>Add your own question</h1>
+        <p>Write one for the form on your phone: <b>Who's the…</b>, <b>Who's most likely to…</b>, <b>Who would…</b><br>Up to three make it in. Cheeky is good, cruel is not.</p></div>
         ${G.waiting(this, p => this.custom.has(p.pid), 'Writing…')}</div>`;
     }
-    const q = this.q;
-    const last = this.round === this.rounds.length - 1;
-    if (this.phase === 'vote') {
-      return `<div class="likely">${G.topbar(`Question ${this.round + 1} of ${this.rounds.length}${last ? ' · <span class="dbl">DOUBLE POINTS</span>' : ''}`)}
-        <div class="lk-q"><div class="lk-pre">Who's most likely to…</div><div class="lk-text ${fitClass(q.text, [30, 55, 80])}">${esc(q.text)}?</div>
-        ${q.by ? `<div class="lk-by">✍️ a question from someone in the room</div>` : ''}</div>
-        ${G.waiting(this, p => this.votes.has(p.pid), 'Vote on your phone!')}</div>`;
+    if (this.phase === 'form' || this.phase === 'guess') {
+      const g = this.phase === 'guess';
+      return `<div class="lkf">${G.topbar(g ? 'Who\'s Most Likely · guess your title' : 'Who\'s Most Likely · the form')}
+        <div class="lkf-form"><div class="lkf-intro">
+          <div class="lkf-kick">${g ? 'On your phone' : 'Fill it in on your phone'}</div>
+          <h1>${g ? 'Which title do you think you\'ll get?' : `${this.qs.length} questions about this room`}</h1>
+          <p>${g ? '🎯 Guess right for <b>+300</b>. Then the results come in.' : '🔒 <b>Anonymous.</b> Nobody will ever see who picked whom.'}</p></div>
+          ${this.qList()}</div>
+        ${G.waiting(this, g ? p => this.guess.has(p.pid) : p => this.finished(p.pid), g ? 'Guessing…' : 'Answering…')}</div>`;
     }
     if (this.phase === 'reveal') {
-      const ps = this.players;
-      return `<div class="likely reveal">${G.topbar(`Question ${this.round + 1} of ${this.rounds.length}`)}
-        <div class="lk-q small"><div class="lk-pre">Who's most likely to…</div><div class="lk-text">${esc(q.text)}?</div></div>
-        <div class="lk-stage ${ps.length > 8 ? 'two' : ''}" id="lk-stage" style="--n:${ps.length}">${ps.map((p, i) => `<div class="lk-cand" data-pid="${p.pid}" style="--i:${i};--cs:${Math.round(ps.length > 8 ? clamp(1560 / Math.ceil(ps.length / 2) / 1.45, 70, 130) : clamp(1500 / ps.length / 1.4, 70, 150))}px"><div class="lk-stack"></div><div class="lk-crown">👑</div>${UI.av(p)}<div class="lk-count">0</div></div>`).join('')}</div></div>`;
+      const r = this.order[this.ri]; if (!r) return '';
+      const last = this.ri === this.order.length - 1;
+      const { shown, rest } = this.rowsOf(r);
+      return `<div class="lkf">${G.topbar(`Result ${this.ri + 1} of ${this.order.length}${last ? ' · <span class="dbl">DOUBLE POINTS</span>' : ''}`)}
+        <div class="lkf-rq">${r.q.by ? '<div class="lkf-from">✍️ a question from someone in the room</div>' : ''}<div class="lkf-rq-t ${fitClass(r.q.text, [36, 56, 76])}">${esc(r.q.text)}</div></div>
+        <div class="lkf-bars n${shown.length}">${shown.map(row => { const p = Host.get(row.pid); return p ? `<div class="lkf-row" data-pid="${row.pid}">
+          <div class="lkf-who">${Avatar.svg(p.avatar)}<b>${esc(p.name)}</b></div><div class="lkf-track"><i class="lkf-fill"></i></div><div class="lkf-n">${row.n}</div></div>` : ''; }).join('')}</div>
+        ${rest.length ? `<div class="lkf-others">Also got a vote: ${rest.map(x => Host.get(x.pid)).filter(Boolean).map(p => esc(p.name)).join(', ')}</div>` : ''}
+        <div class="lkf-verdict" id="lkf-verdict"></div></div>`;
+    }
+    if (this.phase === 'titles') {
+      const ps = this.players.slice().sort((a, b) => this.titlesOf(b.pid).length - this.titlesOf(a.pid).length || (this.got.get(b.pid) || 0) - (this.got.get(a.pid) || 0));
+      const max = ps.length > 8 ? 2 : 3;
+      const quiet = ['Suspiciously innocent', 'Flew under the radar', 'Nothing on record', 'Clean sheet'];
+      return `<div class="lkf">${G.topbar('Who\'s Most Likely · the titles')}
+        <div class="lkf-tgrid ${ps.length > 8 ? 'big' : ''} ${ps.length > 12 ? 'huge' : ''}">${ps.map((p, k) => {
+          const t = this.titlesOf(p.pid);
+          return `<div class="lkf-card ${t.length ? '' : 'none'}" style="--d:${k * 0.06}s"><div class="lkf-card-h">${Avatar.svg(p.avatar, t.length ? { mood: 'happy' } : null)}<b>${esc(p.name)}</b><span class="lkf-pts">+${fmtNum(this.got.get(p.pid) || 0)}</span></div>
+            <div class="lkf-tl">${t.length ? t.slice(0, max).map(x => `<span>${esc(lkShort(x))}</span>`).join('') + (t.length > max ? `<span class="more">+${t.length - max} more</span>` : '') : `<span class="q">${quiet[k % quiet.length]}</span>`}</div>
+            ${this.guessOk && this.guessOk.has(p.pid) ? '<div class="lkf-gok">🎯 guessed their own title</div>' : ''}</div>`;
+        }).join('')}</div></div>`;
     }
     return '';
   }
-  update() { if (this.phase === 'write') UI.updateWaitRow(p => this.custom.has(p.pid)); if (this.phase === 'vote') UI.updateWaitRow(p => this.votes.has(p.pid)); }
-
-  async reveal(last) {
-    const counts = new Map();
-    const entries = shuffle([...this.votes.entries()]);
-    await this.sleep(700);
-    if (!entries.length) { UI.banner('No votes?!', 'red'); Sound.sfx('wrong'); await this.sleep(1800); return; }
-    Sound.sfx('drumroll', Math.min(3, 0.6 + entries.length * 0.25));
-    const gap = Math.min(380, 2400 / entries.length);
-    for (const [voter, target] of entries) {
-      counts.set(target, (counts.get(target) || 0) + 1);
-      const cand = $(`.lk-cand[data-pid="${target}"]`);
-      const vp = Host.get(voter);
-      if (cand && vp) {
-        const tok = document.createElement('div');
-        tok.className = 'lk-tok';
-        tok.innerHTML = Avatar.svg(vp.avatar);
-        cand.querySelector('.lk-stack').appendChild(tok);
-        const c = cand.querySelector('.lk-count');
-        c.textContent = counts.get(target); c.classList.add('on');
-        cand.classList.add('voted');
-      }
-      Sound.sfx('vote');
-      await this.sleep(gap);
-    }
-    await this.sleep(500);
-    const max = Math.max(...counts.values());
-    const tops = [...counts.entries()].filter(([, c]) => c === max).map(([pid]) => pid);
-    $$('.lk-cand').forEach(el => el.classList.toggle('loser', !tops.includes(el.dataset.pid)));
-    tops.forEach(pid => { const el = $(`.lk-cand[data-pid="${pid}"]`); if (el) { el.classList.add('winner'); FX.burstAt(el, 70, 9); const p = Host.get(pid), im = el.querySelector('.av-img'); if (p && im) im.innerHTML = Avatar.svg(p.avatar, { mood: 'shock' }); } });
-    Sound.sfx('fanfare');
-    const names = tops.map(id => Host.get(id)).filter(Boolean).map(p => p.name);
-    UI.banner(tops.length > 1 ? 'IT\'S A TIE!' : 'MOST LIKELY!', 'yellow', 1700);
-    Sound.say(names.join(' and ') + (tops.length > 1 ? ' are' : ' is') + ' most likely to ' + this.q.text + '!');
-    await this.sleep(1600);
-    // points
-    const per = last ? 400 : 200;      // the last question is worth double
-    let right = 0;
-    for (const [voter, target] of this.votes) {
-      if (tops.includes(target)) { const pts = Host.award(voter, per, 'majority'); UI.pointsAt(voter, pts); right++; }
-    }
-    tops.forEach(pid => { Host.award(pid, 40 * max); Host.stat(pid, 'mostVoted'); Host.title(pid, 'Most likely to ' + this.q.text); });
-    Sound.sfx('coin');
-    Host.sync();
-    await this.sleep(last ? 3800 : 3000);
+  update() {
+    if (this.phase === 'write') UI.updateWaitRow(p => this.custom.has(p.pid));
+    if (this.phase === 'form') UI.updateWaitRow(p => this.finished(p.pid));
+    if (this.phase === 'guess') UI.updateWaitRow(p => this.guess.has(p.pid));
   }
 }
+
+/* ---------------- the phone form: one question at a time, the phone keeps its own place ----------------
+ * (registered after the whole script has run: this file loads before 30-phone.js creates PV) */
+const LIKELY_PV = {
+  render(v, el) {
+    const ans = (v.mine || []).slice(), first = ans.findIndex(x => x == null);
+    Phone.local.lk = { vid: v.vid, i: first < 0 ? v.qs.length : first, ans, lock: 0 };
+    LIKELY_PV.draw(v, el);
+  },
+  draw(v, el) {
+    const L = Phone.local.lk, n = v.qs.length;
+    if (L.i >= n) {
+      el.innerHTML = `<div class="lkf-ph done"><div class="lkf-ph-big">✅</div><h2>All done!</h2>
+        <p>🔒 Your answers are anonymous. Nobody will ever see who you picked.</p><p class="lkf-ph-sub">Waiting for the others…</p>
+        <button class="pbtn ghost" id="lkf-back">◀ Change an answer</button><div class="ph-secs"></div></div>`;
+      $('#lkf-back', el).onclick = () => { L.i = n - 1; LIKELY_PV.draw(v, el); };
+      return;
+    }
+    const i = L.i, q = v.qs[i];
+    el.innerHTML = `<div class="lkf-ph">
+      <div class="lkf-ph-top"><span>Question ${i + 1} of ${n}</span><span class="lkf-ph-lock">🔒 anonymous</span></div>
+      <div class="lkf-ph-bar"><i style="width:${(i / n * 100).toFixed(1)}%"></i></div>
+      <div class="lkf-ph-q ${fitClass(q, [38, 62])}">${esc(q)}</div>
+      <div class="ph-pgrid n${Math.min(v.players.length, 12)}">${v.players.map(p => `<button class="pcard ${L.ans[i] === p.pid ? 'on' : ''}" data-pid="${p.pid}">${Avatar.svg(p.avatar)}<span>${esc(p.name)}</span></button>`).join('')}</div>
+      <div class="lkf-ph-nav">${i > 0 ? '<button class="pbtn ghost" id="lkf-back">◀ Back</button>' : '<span></span>'}<button class="pbtn ghost" id="lkf-skip">Skip</button></div>
+      <div class="ph-secs"></div></div>`;
+    const go = pid => {
+      if (Date.now() < L.lock) return;
+      L.lock = Date.now() + 420;
+      L.ans[i] = pid;
+      Phone.act({ k: 'ans', i, pid });
+      vibrate(12);
+      setTimeout(() => { if (Phone.local.lk !== L) return; L.i = i + 1; LIKELY_PV.draw(v, el); }, 200);
+    };
+    $$('.pcard', el).forEach(b => b.onclick = () => { $$('.pcard', el).forEach(x => x.classList.toggle('on', x === b)); go(b.dataset.pid); });
+    $('#lkf-skip', el).onclick = () => go('-');
+    const bk = $('#lkf-back', el); if (bk) bk.onclick = () => { L.i = i - 1; LIKELY_PV.draw(v, el); };
+  },
+  update() { },   // the phone keeps its own place in the form; nothing from the TV should move it
+};
+setTimeout(() => { PV.likely = LIKELY_PV; }, 0);
 
 ;
 /* ---- 22-punchline.js ---- */
