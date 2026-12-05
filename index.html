@@ -426,6 +426,28 @@ body.is-tv { cursor: default; user-select: none; }
 @keyframes flashSoft { from { opacity: .32; } to { opacity: 0; } }
 .floaty { text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(0, 0, 0, .35); }
 
+/* vote to skip on the rules screen */
+.intro { position: relative; }
+.intro-ready i.skv { opacity: 1; filter: none; }
+.intro-ready i.skv::after { content: '⏭'; position: absolute; right: -6px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: #c8792e; color: #fff;
+  font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.skv-chip { font-size: 26px; color: var(--muted); white-space: nowrap; } .skv-chip b { color: var(--accent); }
+.intro.skv-gone .rules { opacity: .35; filter: saturate(.3); transition: opacity .5s, filter .5s; }
+.skv-flip { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+  background: rgba(8, 10, 22, .78); perspective: 900px; }
+.skv-flip p { margin: 0; font-family: var(--fh); font-weight: 700; font-size: 52px; } .skv-flip p b { color: var(--accent); }
+.skv-coin { position: relative; width: 250px; height: 250px; transform-style: preserve-3d; }
+.skv-coin b { position: absolute; inset: 0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-family: var(--fh); font-weight: 800; font-size: 70px; line-height: 1; color: #3a2405; backface-visibility: hidden;
+  background: radial-gradient(circle at 36% 30%, #ffe39a, #e2a73c 58%, #b8761a); box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .2), 0 20px 44px rgba(0, 0, 0, .5); }
+.skv-coin b small { font-size: 30px; letter-spacing: .04em; text-transform: uppercase; }
+.skv-coin .b { transform: rotateY(180deg); }
+.skv-coin.play { animation: skvPlay 2s cubic-bezier(.15, .6, .25, 1) both; }
+.skv-coin.skip { animation: skvSkip 2s cubic-bezier(.15, .6, .25, 1) both; }
+@keyframes skvPlay { from { transform: rotateY(0) translateY(0); } 40% { transform: rotateY(900deg) translateY(-60px); } to { transform: rotateY(1800deg) translateY(0); } }
+@keyframes skvSkip { from { transform: rotateY(0) translateY(0); } 40% { transform: rotateY(990deg) translateY(-60px); } to { transform: rotateY(1980deg) translateY(0); } }
+
+
 /* ---- 20-phone.css ---- */
 /* Couch Chaos — phone controller (fits 320px phones up to tablets, portrait or landscape) */
 body.is-phone { background: linear-gradient(170deg, #2a1764, #160c36 60%); overscroll-behavior: none; touch-action: manipulation; }
@@ -921,6 +943,9 @@ body.is-phone { background: linear-gradient(170deg, #2a1764, #160c36 60%); overs
 .ph-heir span { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ph-ready { color: var(--green); font-family: var(--fh); font-weight: 600; margin: 6px 0 0; }
 #gotit { margin-top: 8px; min-width: 200px; }
+.ph-skbtn { display: block; margin: 12px auto 0; min-width: 200px; font-size: 15px; padding: 10px 16px; color: var(--muted); }
+.ph-skvote { color: #f0a868; font-family: var(--fh); font-weight: 600; margin: 6px 0 0; }
+.ph-skcount { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
 
 /* Party Mode sheet */
 .sheet-card.party { max-height: 92vh; overflow-y: auto; }
@@ -7589,7 +7614,7 @@ const Host = {
   titles: {},                // pid -> ["Most likely to …"]
   party: null,               // {queue:[ids], index, finale}
   multiplier: 1,
-  settings: Object.assign({ length: 'normal', twists: true, narrator: true }, Store.local.get('hostSettings', {})),
+  settings: Object.assign({ length: 'normal', twists: true, narrator: true, skipVote: true }, Store.local.get('hostSettings', {})),
   nextWaiters: [],
 
   /* ================================================================ startup */
@@ -8040,6 +8065,28 @@ const Host = {
     this.go(TV.Scores, { def, summary });
   },
   abortGame() { this.game = null; this.multiplier = 1; this.go(TV.Menu); },
+  /** The room voted to skip this game on its rules screen. A single game goes back to the menu; in Party Mode another
+   *  game of the same kind takes its place (a finale-worthy one in the finale slot), so the party keeps its length. */
+  skipGame(def) {
+    const P = this.party;
+    if (!P) { TV.toast(`⏭ ${def.name} skipped`); this.go(TV.Menu); return; }
+    (P.skipped || (P.skipped = [])).push(def.id);
+    const rep = P.kind === 'custom' ? null : this.partyReplacement(def.id);
+    if (rep) { P.queue[P.index] = rep; TV.toast(`⏭ ${def.name} skipped · ${GameById(rep).name} instead`); this.startGame(rep); return; }
+    P.queue.splice(P.index, 1);
+    TV.toast(`⏭ ${def.name} skipped`);
+    if (P.index >= P.queue.length) { this.party = null; this.multiplier = 1; this.go(this.history.length ? TV.Podium : TV.Menu); return; }
+    this.multiplier = P.index === P.queue.length - 1 ? 2 : 1;
+    this.startGame(P.queue[P.index]);
+  },
+  partyReplacement(id) {
+    const P = this.party, finale = P.index === P.queue.length - 1;
+    const gone = new Set([...this.history.map(h => h.id), ...(P.skipped || []), ...P.queue]);
+    const pool = this.partyPool().map(g => g.id).filter(g => !gone.has(g));
+    const fits = g => !finale || PARTY_FINALE.includes(g);
+    const tier = [pool.filter(g => fits(g) && partyKind(g) === partyKind(id)), pool.filter(fits), pool].find(t => t.length);
+    return tier ? pick(tier) : null;
+  },
   afterScores() {
     if (this.party) {
       this.party.index++;
@@ -8627,6 +8674,7 @@ const TV = {
       <div class="srow"><span>Narrator voice</span>${seg('voice', snd.voice, [[true, 'On'], [false, 'Off']])}</div>
       <div class="srow"><span>Game length</span>${seg('length', S.length, [['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']])}</div>
       <div class="srow"><span>Chaos twists</span>${seg('twists', S.twists, [[true, 'On'], [false, 'Off']])}</div>
+      <div class="srow"><span>Vote to skip a game</span>${seg('skipVote', S.skipVote !== false, [[true, 'On'], [false, 'Off']])}</div>
       <div class="srow"><span>Teams</span>${seg('teams', Host.teamsOn ? Host.teamCount : 0, [[0, 'Off'], [2, '2 teams'], [3, '3'], [4, '4']])}</div>
       <div class="srow"><span>Party Mode games</span><button class="btn small ghost" id="s-games">Choose… <small>${(S.hidden || []).length ? `${S.hidden.length} left out` : 'all in'}</small></button></div>
       <div class="row wrap">
@@ -8646,7 +8694,7 @@ const TV = {
       const v = b.dataset.v, name = sg.dataset.name;
       if (name === 'voice') Sound.set('voice', v === 'true');
       else if (name === 'teams') Host.setTeams(+v > 0, +v || Host.teamCount);
-      else { S[name] = v === 'true' ? true : v === 'false' ? false : v; Host.saveSettings(); }
+      else { S[name] = v === 'true' ? true : v === 'false' ? false : v; Host.saveSettings(); if (Host.scene === TV.Intro) { Host.render(); Host.sync(); } }
     });
     $('#s-fs').onclick = () => this.fullscreen();
     $('#s-games').onclick = () => this.openPartyGames();
@@ -8840,7 +8888,7 @@ TV.Menu = {
       return { type: 'wait', vid: 'menu-wait', icon: '🎮', msg: `${vip ? vip.name : 'The host'} is picking a game…`, sub: 'Heckle them with reactions.', react: true };
     }
     return { type: 'menu', vid: 'menu', sel: this.sel, cat: this.cat, cats: this.cats().map(c => ({ id: c.id, label: c.label, n: c.n, col: c.col || '' })),
-      settings: { length: Host.settings.length, twists: !!Host.settings.twists, teams: Host.teamsOn ? Host.teamCount : 0, music: Sound.settings.music > 0, voice: !!Sound.settings.voice },
+      settings: { length: Host.settings.length, twists: !!Host.settings.twists, skipVote: Host.settings.skipVote !== false, teams: Host.teamsOn ? Host.teamCount : 0, music: Sound.settings.music > 0, voice: !!Sound.settings.voice },
       items: this.items().map(g => ({ id: g.id, icon: g.icon, name: g.name, tagline: g.tagline, ok: g.ok, min: g.min, max: g.max, mins: g.mins, party: !!g.party, special: !!g.special, fresh: !!g.fresh, c1: g.color[0], c2: g.color[1], skill: g.skill || '', kind: g.kind || '' })),
       partyPlan: this.partyPlan() };
   },
@@ -8866,6 +8914,7 @@ TV.Menu = {
       const v = a.value;
       if (a.name === 'length' && ['short', 'normal', 'long'].includes(v)) Host.settings.length = v;
       if (a.name === 'twists') Host.settings.twists = !!v;
+      if (a.name === 'skipVote') Host.settings.skipVote = !!v;
       if (a.name === 'teams') Host.setTeams(+v > 0, +v || Host.teamCount);
       if (a.name === 'music') { Sound.set('music', v ? 0.35 : 0); if (v) { Sound.music(null); Sound.music('lobby'); } TV.hud(); }
       if (a.name === 'voice') Sound.set('voice', !!v);
@@ -8922,8 +8971,8 @@ TV.Intro = {
     Sound.music('party');
     Sound.sfx('whoosh');
     const seen = Host.history.some(h => h.id === def.id);
-    this.ready = new Set();
-    Host.startTimer(seen ? 9 : 20, () => Host.launch(def));
+    this.ready = new Set(); this.skips = new Set(); this.outcome = null; this.flipping = null; this.tok = {};
+    Host.startTimer(seen ? 9 : 20, () => this.resolve());
     setTimeout(() => {
       Sound.say(`${def.name}!`);
       if (!seen) def.rules.forEach(r => Sound.say(r[1], { interrupt: false }));
@@ -8935,31 +8984,83 @@ TV.Intro = {
     return `<div class="intro" style="--c1:${d.color[0]};--c2:${d.color[1]}">
       <div class="intro-top"><div class="intro-icon">${d.icon}</div><div><div class="kicker">${Host.party ? `Game ${Host.party.index + 1} of ${Host.party.queue.length}` : 'Next up'}${Host.multiplier > 1 ? ' · <span class="dbl">DOUBLE POINTS</span>' : ''}</div><h1>${esc(d.name)}</h1><div class="sub">${esc(d.tagline)}</div></div></div>
       <div class="rules">${d.rules.map((r, i) => `<div class="rule" style="--d:${0.5 + i * 0.6}s"><div class="r-num">${i + 1}</div><div class="r-icon">${r[0]}</div><div class="r-text">${r[1]}</div></div>`).join('')}</div>
-      <div class="intro-foot">${UI.ring()}<span>Read the rules, then tap <b>Got it</b> on your phone</span><div class="intro-ready" id="intro-ready">${this.readyRow()}</div></div>
+      <div class="intro-foot">${UI.ring()}<span>Read the rules, then tap <b>Got it</b> on your phone</span><div class="intro-ready" id="intro-ready">${this.readyRow()}</div><div class="skv-chip" id="skv-chip">${this.skipChip()}</div></div>
     </div>`;
+  },
+  /** Vote to skip (Settings → Vote to skip): a majority skips the game, an exact 50/50 flips a coin. */
+  skipOn() { return Host.settings.skipVote !== false; },
+  skipCount() { return this.humans().filter(p => this.skips.has(p.pid)).length; },
+  skipNeed() { return Math.floor(this.humans().length / 2) + 1; },
+  skipChip() {
+    if (!this.skipOn() || this.outcome) return this.outcome === 'skip' ? '<b>⏭ Skipped by vote</b>' : '';
+    const s = this.skipCount();
+    return s ? `⏭ <b>${s}</b> of ${this.skipNeed()} want to skip` : '';
+  },
+  /** End the vote: the timer ran out, everyone has voted, or the host pressed Start now. Players who didn't vote count as "play". */
+  resolve() {
+    if (this.outcome || this.flipping || Host.scene !== this) return;
+    const n = this.humans().length, s = this.skipOn() ? this.skipCount() : 0;
+    if (n && s * 2 > n) return this.decide('skip');
+    if (n && s && s * 2 === n) return this.flip();
+    this.decide('play');
+  },
+  decide(what) {
+    if (this.outcome) return;
+    this.outcome = what;
+    Host.clearTimer();
+    if (what === 'play') { Host.launch(this.def); return; }
+    const tok = this.tok, def = this.def;
+    Sound.sfx('whoosh'); Sound.say(`${def.name} skipped.`);
+    const chip = $('#skv-chip'); if (chip) chip.innerHTML = this.skipChip();
+    const root = $('.intro'); if (root) root.classList.add('skv-gone');
+    Host.sync();
+    setTimeout(() => { if (tok === this.tok && Host.scene === this) Host.skipGame(def); }, 1700);
+  },
+  flip() {
+    const tok = this.tok, skip = Math.random() < 0.5;
+    this.flipping = { result: null };
+    Host.clearTimer();
+    const root = $('.intro');
+    if (root) root.insertAdjacentHTML('beforeend', `<div class="skv-flip"><div class="skv-coin ${skip ? 'skip' : 'play'}"><b class="f">▶<small>Play</small></b><b class="b">⏭<small>Skip</small></b></div><p id="skv-flip-msg">A tie! Flipping a coin…</p></div>`);
+    Sound.sfx('drumroll', 1.6);
+    Host.sync();
+    setTimeout(() => {
+      if (tok !== this.tok || Host.scene !== this) return;
+      this.flipping.result = skip ? 'skip' : 'play';
+      const m = $('#skv-flip-msg'); if (m) m.innerHTML = skip ? 'The coin says <b>skip</b>' : 'The coin says <b>play</b>';
+      Sound.sfx('reveal');
+      Host.sync();
+      setTimeout(() => { if (tok === this.tok && Host.scene === this) { this.flipping = null; this.decide(skip ? 'skip' : 'play'); } }, 1600);
+    }, 2000);
   },
   humans() { return Host.present().filter(p => !p.isBot && p.online); },
   readyRow() {
     const hs = this.humans();
-    return hs.map(p => `<i class="${this.ready && this.ready.has(p.pid) ? 'on' : ''}" title="${esc(p.name)}">${Avatar.svg(p.avatar)}</i>`).join('');
+    return hs.map(p => `<i class="${this.ready && this.ready.has(p.pid) ? 'on' : this.skips && this.skips.has(p.pid) ? 'skv' : ''}" title="${esc(p.name)}">${Avatar.svg(p.avatar)}</i>`).join('');
   },
   view(p) {
-    const hs = this.humans();
+    if (this.outcome === 'skip') return { type: 'wait', vid: 'intro-skip-' + this.def.id, icon: '⏭', msg: `${this.def.name} skipped`, sub: 'The next game is coming up', react: true };
+    const hs = this.humans(), voted = this.skips.has(p.pid) ? 'skip' : this.ready.has(p.pid) ? 'ready' : null;
     return { type: 'wait', vid: 'intro-' + this.def.id, icon: this.def.icon, msg: this.def.name, sub: 'How to play:', rules: this.def.rules.map(r => [r[0], r[1].replace(/<[^>]+>/g, '')]),
-      gotIt: { done: this.ready.has(p.pid), n: hs.filter(x => this.ready.has(x.pid)).length, of: hs.length } };
+      gotIt: { done: !!voted, voted, n: hs.filter(x => this.ready.has(x.pid) || this.skips.has(x.pid)).length, of: hs.length,
+        skip: this.skipOn() && !this.outcome, s: this.skipCount(), need: this.skipNeed(), flip: this.flipping ? (this.flipping.result || 'spin') : null } };
   },
   act(p, a) {
-    if (a.k !== 'ready' || this.ready.has(p.pid)) return;
-    this.ready.add(p.pid);
-    Sound.sfx('lock');
+    if (this.outcome || this.flipping) return;
+    if (this.ready.has(p.pid) || this.skips.has(p.pid)) return;   // one vote each
+    if (a.k === 'ready') { this.ready.add(p.pid); Sound.sfx('lock'); }
+    else if (a.k === 'skipvote' && this.skipOn() && !p.isBot) { this.skips.add(p.pid); Sound.sfx('tap'); }
+    else return;
     const el = $('#intro-ready'); if (el) el.innerHTML = this.readyRow();
-    const hs = this.humans();
-    // everyone's read the rules: no need to wait for the timer
-    if (hs.length && hs.every(x => this.ready.has(x.pid))) setTimeout(() => { if (Host.scene === this) Host.finishTimer(); }, 600);
+    const chip = $('#skv-chip'); if (chip) chip.innerHTML = this.skipChip();
+    const hs = this.humans(), tok = this.tok;
+    // a clear majority to skip ends it at once; once everyone has voted there's no need to wait for the timer
+    if (hs.length && (this.skipCount() * 2 > hs.length || hs.every(x => this.ready.has(x.pid) || this.skips.has(x.pid))))
+      setTimeout(() => { if (tok === this.tok && Host.scene === this) this.resolve(); }, 600);
     Host.sync();
   },
-  vipButtons() { return [{ id: 'skip', label: '⏩ Skip — let\'s play!' }]; },
-  vip(id) { if (id === 'skip' || id === 'next') Host.finishTimer(); },
+  vipButtons() { return this.outcome || this.flipping ? null : [{ id: 'skip', label: '▶ Start now' }]; },
+  vip(id) { if (id === 'skip' || id === 'next') this.resolve(); },
 };
 
 /* ==================================================================== SCOREBOARD */
@@ -13147,6 +13248,14 @@ function bindReact(root) {
     b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); vibrate(8);
   });
 }
+/** The rules screen's buttons: Got it, and (when the host allows it) a vote to skip this game. */
+function gotItBox(g) {
+  if (g.flip) return `<p class="ph-ready">${g.flip === 'spin' ? '🪙 A tie! The TV is flipping a coin…' : g.flip === 'skip' ? '🪙 The coin says skip' : '🪙 The coin says play'}</p>`;
+  const tally = g.skip && g.s ? ` · ⏭ ${g.s} of ${g.need} to skip` : '';
+  if (g.voted === 'skip') return `<p class="ph-skvote">⏭ You voted to skip (${g.s} of ${g.need} needed)</p>`;
+  if (g.voted) return `<p class="ph-ready">✓ Ready — waiting for the others (${g.n}/${g.of})</p>${tally ? `<p class="ph-skcount">${tally.slice(3)}</p>` : ''}`;
+  return `<button class="pbtn main" id="gotit">👍 Got it</button>${g.skip ? `<button class="pbtn ghost ph-skbtn" id="skipvote">⏭ Vote to skip this game${g.s ? ` · ${g.s}/${g.need}` : ''}</button>` : ''}`;
+}
 function doneBox(msg, sub) {
   return `<div class="ph-done"><div class="check">✓</div><h3>${esc(msg || 'Sent!')}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}</div>`;
 }
@@ -13159,9 +13268,11 @@ PV.wait = {
     const cheers = ['Nice.', 'Not bad.', 'Tidy.', 'Smooth.', 'Respect.', 'Ka-ching.', 'Look at you.', 'Easy money.'];
     el.innerHTML = `<div class="ph-center wait">${v.gain ? `<div class="gain-badge"><b>+${fmtNum(v.gain)}</b><span>${cheers[((v.gain / 10) | 0) % cheers.length]}</span></div>` : (v.icon ? `<div class="big-emoji float">${v.icon}</div>` : '')}<h2>${esc(v.msg || 'Look at the TV!')}</h2>${v.sub ? `<p>${esc(v.sub)}</p>` : ''}
       ${v.rules ? `<div class="ph-rules">${v.rules.map((r, i) => `<div class="ph-rule" style="--d:${i * 0.15}s"><span>${r[0]}</span><p>${esc(r[1])}</p></div>`).join('')}</div>` : ''}
-      ${v.gotIt ? (v.gotIt.done ? `<p class="ph-ready">✓ Ready — waiting for the others (${v.gotIt.n}/${v.gotIt.of})</p>` : '<button class="pbtn main" id="gotit">👍 Got it</button>') : ''}${v.react ? reactBar() : ''}</div>`;
+      ${v.gotIt ? gotItBox(v.gotIt) : ''}${v.react ? reactBar() : ''}</div>`;
     bindReact(el);
-    const g = $('#gotit', el); if (g) g.onclick = () => { vibrate(12); g.disabled = true; g.textContent = '✓ Ready'; Phone.act({ k: 'ready' }); };
+    const g = $('#gotit', el), sk = $('#skipvote', el);
+    if (g) g.onclick = () => { vibrate(12); g.disabled = true; if (sk) sk.disabled = true; g.textContent = '✓ Ready'; Phone.act({ k: 'ready' }); };
+    if (sk) sk.onclick = () => { vibrate(12); sk.disabled = true; if (g) g.disabled = true; sk.textContent = '⏭ Voted to skip'; Phone.act({ k: 'skipvote' }); };
   },
 };
 
@@ -13291,6 +13402,7 @@ PV.menu = {
     sh.innerHTML = `<div class="sheet-card set" style="--c1:#2d1b69;--c2:#1d1045"><h2>⚙️ Settings</h2>
       <div class="ps-row"><span>Game length</span>${seg('length', S.length, [['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']])}</div>
       <div class="ps-row"><span>Chaos twists</span>${seg('twists', S.twists, [[true, 'On'], [false, 'Off']])}</div>
+      <div class="ps-row"><span>Vote to skip</span>${seg('skipVote', S.skipVote !== false, [[true, 'On'], [false, 'Off']])}</div>
       <div class="ps-row"><span>Teams</span>${seg('teams', S.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}</div>
       <div class="ps-row"><span>Music</span>${seg('music', S.music, [[true, 'On'], [false, 'Off']])}</div>
       <div class="ps-row"><span>Narrator</span>${seg('voice', S.voice, [[true, 'On'], [false, 'Off']])}</div>
